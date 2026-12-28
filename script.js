@@ -75,11 +75,7 @@
       musicPlayer.classList.remove("hidden-player");
     }
     if (bgAudio) {
-<<<<<<< HEAD
       bgAudio.preload = "auto";
-=======
-      bgAudio.preload = "metadata";
->>>>>>> 8cae7bfea65e96f30ff5e9f60ffacd2e7def2b3f
       try {
         bgAudio.load();
       } catch (_) {}
