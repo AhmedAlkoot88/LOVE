@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Story ❤️ | A Story Written by Two Hearts</title>
+  <meta name="description" content="A romantic interactive love story timeline written by two hearts." />
+
+  <!-- Google Fonts: Arabic & Romantic Luxury Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Ambient Floating Canvas (Stars & Glowing Hearts) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="floating-hearts-layer" id="floatingHeartsLayer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. PASSWORD / INTRO SCREEN
+       ========================================================= -->
+  <section id="passwordScreen" class="password-screen" aria-label="شاشة الدخول">
+    <div class="password-overlay-glow"></div>
+    <div class="password-card">
+      <div class="lock-icon-wrap">
+        <span class="pulse-heart">❤</span>
+      </div>
+      <h1 class="brand-title en-font">Our Love Story <span class="title-heart">❤️</span></h1>
+      <p class="brand-subtitle en-serif">A Story Written by Two Hearts</p>
+
+      <div class="gold-divider">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+
+      <p class="star-quote en-serif">
+        “Some stories are written in the stars… ours started with a moment.”
+      </p>
+
+      <form id="passwordForm" class="password-form" autocomplete="off">
+        <div class="input-group">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="أدخل كلمة المرور..."
+            inputmode="numeric"
+            maxlength="20"
+            aria-label="كلمة المرور"
+          />
+          <button type="button" id="togglePasswordVisibility" class="eye-btn" title="إظهار / إخفاء" aria-label="إظهار أو إخفاء كلمة المرور">
+            👁
+          </button>
+        </div>
+
+        <p id="passwordError" class="password-error" role="alert"></p>
+
+        <button type="submit" id="unlockBtn" class="unlock-btn">
+          <span>افتح حكايتنا ❤️</span>
+        </button>
+      </form>
+
+      <p class="hint-text">تلميح صغير: تاريخ اليوم اللي بدأت فيه حكايتنا</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN EXPERIENCE (Hidden until unlocked)
+       ========================================================= -->
+  <div id="mainContent" class="main-content hidden-site" aria-hidden="true">
+
+    <!-- Top Floating Navigation Bar -->
+    <nav class="chapter-nav" id="chapterNav" aria-label="التنقل بين الفصول">
+      <div class="nav-brand en-font">Our Love Story ❤️</div>
+      <div class="nav-links">
+        <a href="#hero">البداية</a>
+        <a href="#chapter1">أول مقابلة</a>
+        <a href="#chapter2">أول خروجة</a>
+        <a href="#chapter3">قبل الخطوبة</a>
+        <a href="#chapter4">شراء الدهب</a>
+        <a href="#chapter5">الفرح والخطوبة</a>
+        <a href="#chapter6">أيام الجيش</a>
+        <a href="#chapter7">بعد الجيش</a>
+        <a href="#finalLetter">الرسالة الأخيرة</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="hero" class="hero-section parallax-section">
+      <div class="hero-bg-accent"></div>
+      <div class="container hero-container reveal">
+        <p class="hero-eyebrow en-serif">A Story Written by Two Hearts</p>
+        <h1 class="hero-title en-font">Our Love Story ❤️</h1>
+
+        <div class="gold-divider center-divider">
+          <span></span>
+          <i>❤</i>
+          <span></span>
+        </div>
+
+        <h2 class="hero-quote">
+          «مش مجرد قصة حب… دي أجمل صدفة حصلت في حياتي.»
+        </h2>
+
+        <p class="hero-date-badge">
+          منذ <strong>22 يونيو 2023</strong> – الساعة <strong>12:00 ظهرًا</strong>
+        </p>
+
+        <!-- Live Real-Time Counter -->
+        <div class="counter-grid" id="loveCounter" aria-label="عداد مدة قصتنا">
+          <div class="counter-card">
+            <span class="counter-num" id="days">0</span>
+            <span class="counter-label">يوم</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="hours">00</span>
+            <span class="counter-label">ساعة</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="minutes">00</span>
+            <span class="counter-label">دقيقة</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="seconds">00</span>
+            <span class="counter-label">ثانية</span>
+          </div>
+        </div>
+
+        <a href="#chapter1" class="scroll-down-btn">
+          <span>ابدأ الرحلة</span>
+          <i class="arrow-down">↓</i>
+        </a>
+      </div>
+    </header>
+
+    <!-- TIMELINE -->
+    <main class="timeline-wrapper">
+      <div class="timeline-spine" aria-hidden="true"></div>
+
+      <!-- CHAPTER 1: أول مقابلة -->
+      <section id="chapter1" class="chapter-section chapter-first reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge">الفصل الأول</span>
+            <h2 class="chapter-title">اليوم اللي بدأت فيه حكايتنا</h2>
+            <div class="chapter-meta">
+              <span>📅 22 يونيو 2023</span>
+              <span>•</span>
+              <span>🕛 الساعة 12 ظهرًا</span>
+            </div>
+          </div>
+
+          <div class="single-story-card">
+            <div class="photo-frame portrait-hero" data-lightbox-src="images/01.jpg" data-lightbox-caption="الفصل الأول: أول مقابلة — 22 يونيو 2023، الساعة 12 ظهرًا">
+              <img src="images/01.jpg" alt="أول مقابلة - 22 يونيو 2023" />
+              <div class="photo-overlay"><span>🔍 اضغط للتكبير</span></div>
+            </div>
+            <div class="story-text-box">
+              <p>
+                في اليوم ده، الساعة 12 ظهرًا، ما كنتش أعرف إن لحظة واحدة هتغير حياتي بالشكل ده.
+                كانت مقابلة بسيطة في ظاهرها، لكن من أول نظرة وأول كلمة، حسّيت إن قلبي لقى المكان اللي بيدور عليه من زمان.
+                من اللحظة دي بالذات، بدأت أجمل حكاية في عمري… حكايتنا إحنا الاتنين.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 1 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">✦</span>
+          <p class="interlude-quote">«من يوم ما شوفتك وأنا عرفت إن في حاجة مختلفة.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 2: أول خروجة -->
+      <section id="chapter2" class="chapter-section chapter-second reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge">الفصل الثاني</span>
+            <h2 class="chapter-title">أول خروجة… وأول ذكرى مميزة</h2>
+            <p class="chapter-desc">
+              الضحكة اللي ما بتنتهيش، والوقت اللي عدّى كأنه ثواني، وبداية ذكريات كتير لسه هنعيشها سوا.
+            </p>
+          </div>
+
+          <div class="single-story-card reverse-layout">
+            <div class="photo-frame portrait-hero" data-lightbox-src="images/02.jpg" data-lightbox-caption="الفصل الثاني: أول خروجة وأول ذكرى مميزة">
+              <img src="images/02.jpg" alt="أول خروجة" />
+              <div class="photo-overlay"><span>🔍 اضغط للتكبير</span></div>
+            </div>
+            <div class="story-text-box">
+              <p>
+                أول خروجة لينا كانت مليانة فرحة وتفاصيل صغيرة عمري ما هنساها.
+                كل تفصيلة، كل نظرة، وكل كلمة اتقالت في اليوم ده، لسه محفورة في قلبي وكأنها حصلت إمبارح.
+                يومها اتأكدت إن وجودك جنبي بيخلّي الدنيا أبسط وأجمل بكتير.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 2 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">❤</span>
+          <p class="interlude-quote">«كل صورة فيهم وراها حكاية بحب أعيشها من جديد.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 3: ذكريات قبل الخطوبة (03.jpg - 09.jpg) -->
+      <section id="chapter3" class="chapter-section chapter-gallery reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge">الفصل الثالث</span>
+            <h2 class="chapter-title">ذكريات قبل الخطوبة</h2>
+            <p class="chapter-desc">
+              لحظاتنا الحلوة اللي كانت بتمهد لبداية جديدة… 7 صور، كل واحدة فيهم ليها طعم وذكرى خاصة في قلبي.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-7">
+            <div class="photo-frame" data-lightbox-src="images/03.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 1 / 7">
+              <img src="images/03.jpg" alt="ذكريات قبل الخطوبة 1" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/04.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 2 / 7">
+              <img src="images/04.jpg" alt="ذكريات قبل الخطوبة 2" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/05.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 3 / 7">
+              <img src="images/05.jpg" alt="ذكريات قبل الخطوبة 3" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/06.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 4 / 7">
+              <img src="images/06.jpg" alt="ذكريات قبل الخطوبة 4" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/07.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 5 / 7">
+              <img src="images/07.jpg" alt="ذكريات قبل الخطوبة 5" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/08.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 6 / 7">
+              <img src="images/08.jpg" alt="ذكريات قبل الخطوبة 6" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame span-wide-mobile" data-lightbox-src="images/09.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 7 / 7">
+              <img src="images/09.jpg" alt="ذكريات قبل الخطوبة 7" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: اليوم اللي اشترينا فيه الدهب (10.jpg - 12.jpg) -->
+      <section id="chapter4" class="chapter-section chapter-engagement reveal">
+        <div class="chapter-decor-petals" aria-hidden="true">
+          <span>💛</span><span>💍</span><span>✨</span><span>🌹</span><span>❤</span>
+        </div>
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge rose-badge">الفصل الرابع 💛</span>
+            <h2 class="chapter-title">اليوم اللي اشترينا فيه الدهب</h2>
+            <p class="chapter-desc">
+              تفاصيل فرحتنا الأولى… لما اخترنا دهبنا سوا وبدأنا نجهّز لأجمل خطوة في حياتنا.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-3 engagement-grid">
+            <div class="photo-frame gold-border" data-lightbox-src="images/10.jpg" data-lightbox-caption="اليوم اللي اشترينا فيه الدهب — 1 / 3">
+              <img src="images/10.jpg" alt="شراء الدهب 1" />
+              <div class="photo-overlay"><span>💛 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame gold-border featured-center" data-lightbox-src="images/11.jpg" data-lightbox-caption="اليوم اللي اشترينا فيه الدهب — 2 / 3">
+              <img src="images/11.jpg" alt="شراء الدهب 2" />
+              <div class="photo-overlay"><span>💛 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame gold-border" data-lightbox-src="images/12.jpg" data-lightbox-caption="اليوم اللي اشترينا فيه الدهب — 3 / 3">
+              <img src="images/12.jpg" alt="شراء الدهب 3" />
+              <div class="photo-overlay"><span>💛 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: يوم الفرح والخطوبة (13.jpg - 16.jpg) — GOLDEN LUXURY THEME -->
+      <section id="chapter5" class="chapter-section chapter-wedding reveal">
+        <div class="wedding-golden-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge gold-badge">الفصل الخامس ✨👑</span>
+            <h2 class="chapter-title wedding-title">يوم الفرح والخطوبة</h2>
+            <p class="chapter-desc wedding-desc">
+              أجمل أيامنا على الإطلاق… فرحة الخطوبة ويوم الفرح اللي بقينا فيه لبعض رسميًا وبدأنا عمر جديد سوا.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-4 wedding-grid">
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/13.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 1 / 4">
+              <img src="images/13.jpg" alt="يوم الفرح والخطوبة 1" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/14.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 2 / 4">
+              <img src="images/14.jpg" alt="يوم الفرح والخطوبة 2" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/15.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 3 / 4">
+              <img src="images/15.jpg" alt="يوم الفرح والخطوبة 3" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/16.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 4 / 4">
+              <img src="images/16.jpg" alt="يوم الفرح والخطوبة 4" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 3 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">✦</span>
+          <p class="interlude-quote">«المسافة كانت صعبة، بس إنتِ كنتِ دايمًا تستاهلي الصبر.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 6: وأنا في الجيش (17.jpg - 20.jpg) -->
+      <section id="chapter6" class="chapter-section chapter-army reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge soft-badge">الفصل السادس</span>
+            <h2 class="chapter-title">حتى وإحنا بعيد… إنتِ أقرب حد لقلبي</h2>
+            <p class="chapter-desc">
+              وأنا في الجيش، كانت كل لحظة اختبار للصبر والشوق، لكن حبنا كان دايمًا أقوى من أي مسافة أو غياب.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-4">
+            <div class="photo-frame moody-frame" data-lightbox-src="images/17.jpg" data-lightbox-caption="وأنا في الجيش — 1 / 4">
+              <img src="images/17.jpg" alt="أيام الجيش 1" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame moody-frame" data-lightbox-src="images/18.jpg" data-lightbox-caption="وأنا في الجيش — 2 / 4">
+              <img src="images/18.jpg" alt="أيام الجيش 2" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame moody-frame" data-lightbox-src="images/19.jpg" data-lightbox-caption="وأنا في الجيش — 3 / 4">
+              <img src="images/19.jpg" alt="أيام الجيش 3" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame moody-frame" data-lightbox-src="images/20.jpg" data-lightbox-caption="وأنا في الجيش — 4 / 4">
+              <img src="images/20.jpg" alt="أيام الجيش 4" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 4 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">❤</span>
+          <p class="interlude-quote">«أنا مش عايز ذكريات حلوة وبس… أنا عايز عمر كامل معاكي.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 7: بعد الجيش (21.jpg - 24.jpg) -->
+      <section id="chapter7" class="chapter-section chapter-after-army reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge bright-badge">الفصل السابع 🌟</span>
+            <h2 class="chapter-title">رجعتلك… ولسه أجمل أيامنا جاية</h2>
+            <p class="chapter-desc">
+              بعد الجيش بدأت مرحلة جديدة من حياتنا… مرحلة كلها طمأنينة، وقرب، وأحلام بنحققها إيد في إيد.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-4">
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/21.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 1 / 4">
+              <img src="images/21.jpg" alt="بعد الجيش 1" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/22.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 2 / 4">
+              <img src="images/22.jpg" alt="بعد الجيش 2" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/23.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 3 / 4">
+              <img src="images/23.jpg" alt="بعد الجيش 3" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/24.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 4 / 4">
+              <img src="images/24.jpg" alt="بعد الجيش 4" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. THE FINAL LETTER (Interactive Envelope)
+           ========================================================= -->
+      <section id="finalLetter" class="final-letter-section reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge gold-badge">النهاية… وبداية الأبد</span>
+            <h2 class="chapter-title">الرسالة الأخيرة</h2>
+            <p class="chapter-desc" id="envelopeHint">اضغطي على الظرف عشان تفتحي الرسالة ❤️</p>
+          </div>
+
+          <div class="envelope-stage">
+            <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="اضغط لفتح ظرف الرسالة">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter" id="letterPaper">
+                <div class="letter-inner">
+                  <div class="letter-wax-mini">❤</div>
+                  <h3 class="letter-heading">إلى أجمل حاجة حصلت في حياتي</h3>
+                  <div class="letter-body">
+                    <p>
+                      أنا مش عايزك تزعلي لما أكون مقصر أو مضغوط في شغل أو مكونش بسأل، لأن والله مش هلاقي حد زيك ولا يستحملني زيك.
+                    </p>
+                    <p>
+                      أنا مليش غيرك يا روح قلبي، عدّى علينا مع بعض كتير ولسه هيعدّي أكتر، وتكوني في بيتي يا ست البنات.
+                    </p>
+                    <p>
+                      أنا بحبك أوي وبموت فيكي يا بت، ربنا يخليكي ليا وما اتحرمش منك أبدًا، ودايمًا مع بعض يا عمري إنتِ.
+                    </p>
+                    <p class="letter-closing">
+                      «وبإذن الله السنة الجاية هختمها وإنتي في بيتي بإذن الله… بحبك يا سلامونتييييييييي ❤️»
+                    </p>
+                  </div>
+                  <div class="letter-signature">
+                    حبيبك إلى الأبد ❤️
+                  </div>
+                </div>
+              </div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal">❤</div>
+            </div>
+          </div>
+
+          <button type="button" id="toggleLetterBtn" class="outline-gold-btn">
+            افتحي الرسالة 💌
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-brand en-font">Our Love Story ❤️</p>
+        <p class="footer-sub">مكتوبة بحب… من قلبي لقلبك منذ 22 يونيو 2023</p>
+      </div>
+    </footer>
+
+  </div><!-- /#mainContent -->
+
+  <!-- =========================================================
+       FIXED MUSIC PLAYER (YouTube IFrame API: Ya Asal - Hamza Namira)
+       ========================================================= -->
+  <div id="musicPlayer" class="music-player hidden-player" aria-label="مشغل الموسيقى">
+    <!-- Hidden YouTube Player Container -->
+    <div class="yt-hidden-holder" aria-hidden="true">
+      <div id="ytPlayer"></div>
+    </div>
+
+    <button type="button" id="musicToggleBtn" class="music-play-btn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف الموسيقى">
+      <span id="musicPlayIcon">▶</span>
+    </button>
+
+    <div class="music-info">
+      <div class="music-title">يا عسل – حمزة نمرة</div>
+      <div class="music-status" id="musicStatus">جاهزة للتشغيل</div>
+    </div>
+
+    <div class="music-wave" id="musicWave" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="volume-control">
+      <span class="vol-icon" id="volIcon" title="كتم / تشغيل الصوت">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="مستوى الصوت" />
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX GALLERY MODAL
+       ========================================================= -->
+  <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-label="عرض الصور">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="الصورة السابقة">‹</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="صورة مكبرة" />
+      <div id="lightboxPlaceholder" class="lightbox-placeholder" style="display:none;">
+        <span>🖼️</span>
+        <p id="lightboxPlaceholderText">لم يتم العثور على الصورة</p>
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="الصورة التالية">›</button>
+  </div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
