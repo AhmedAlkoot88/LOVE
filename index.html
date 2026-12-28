@@ -461,13 +461,10 @@
   </div><!-- /#mainContent -->
 
   <!-- =========================================================
-       FIXED MUSIC PLAYER (YouTube IFrame API: Ya Asal - Hamza Namira)
+       FIXED MUSIC PLAYER (Local MP3 Audio: song.mp3)
        ========================================================= -->
   <div id="musicPlayer" class="music-player hidden-player" aria-label="مشغل الموسيقى">
-    <!-- Hidden YouTube Player Container -->
-    <div class="yt-hidden-holder" aria-hidden="true">
-      <div id="ytPlayer"></div>
-    </div>
+    <audio id="bgAudio" src="song.mp3" loop preload="metadata"></audio>
 
     <button type="button" id="musicToggleBtn" class="music-play-btn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف الموسيقى">
       <span id="musicPlayIcon">▶</span>
@@ -505,8 +502,6 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="الصورة التالية">›</button>
   </div>
 
-  <!-- YouTube IFrame API -->
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="script.js"></script>
 </body>
 </html>
