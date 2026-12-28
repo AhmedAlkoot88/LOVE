@@ -4,7 +4,6 @@
   const CORRECT_PASSWORD = "22062023";
   const START_DATE = new Date("2023-06-22T12:00:00");
 
-  // Elements
   const body = document.body;
   const passwordScreen = document.getElementById("passwordScreen");
   const passwordForm = document.getElementById("passwordForm");
@@ -14,7 +13,6 @@
   const mainContent = document.getElementById("mainContent");
   const musicPlayer = document.getElementById("musicPlayer");
 
-  // Audio player elements
   const bgAudio = document.getElementById("bgAudio");
   const musicToggleBtn = document.getElementById("musicToggleBtn");
   const musicPlayIcon = document.getElementById("musicPlayIcon");
@@ -23,12 +21,10 @@
   const volumeSlider = document.getElementById("volumeSlider");
   const volIcon = document.getElementById("volIcon");
 
-  // Envelope elements
   const envelopeWrapper = document.getElementById("envelopeWrapper");
   const toggleLetterBtn = document.getElementById("toggleLetterBtn");
   const envelopeHint = document.getElementById("envelopeHint");
 
-  // Lightbox elements
   const lightboxModal = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
@@ -40,12 +36,27 @@
 
   let galleryItems = [];
   let currentLightboxIndex = 0;
+  let autoplayUnlockedOnce = false;
 
-  // Password visibility toggle
   togglePasswordVisibility?.addEventListener("click", () => {
     if (!passwordInput) return;
     passwordInput.type = passwordInput.type === "password" ? "text" : "password";
   });
+
+  async function tryAutoPlay() {
+    if (!bgAudio) return false;
+    try {
+      if (bgAudio.readyState === 0) bgAudio.load();
+      await bgAudio.play();
+      autoplayUnlockedOnce = true;
+      return true;
+    } catch (_) {
+      if (musicStatus && bgAudio.paused) {
+        musicStatus.textContent = "اضغطي تشغيل للصوت";
+      }
+      return false;
+    }
+  }
 
   function unlockSite() {
     body.classList.remove("locked");
@@ -63,11 +74,14 @@
     if (musicPlayer) {
       musicPlayer.classList.remove("hidden-player");
     }
-    if (bgAudio && bgAudio.preload === "none") {
-      bgAudio.preload = "metadata";
+    if (bgAudio) {
+      bgAudio.preload = "auto";
       try {
         bgAudio.load();
       } catch (_) {}
+      setTimeout(() => {
+        tryAutoPlay();
+      }, 150);
     }
     initReveals();
     initLightbox();
@@ -85,7 +99,6 @@
     }
   });
 
-  // Live Love Counter
   function updateCounter() {
     const daysEl = document.getElementById("days");
     const hoursEl = document.getElementById("hours");
@@ -93,23 +106,15 @@
     const secondsEl = document.getElementById("seconds");
     if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-    const now = new Date();
-    const diff = Math.max(0, now - START_DATE);
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = days.toLocaleString("en-US");
-    hoursEl.textContent = String(hours).padStart(2, "0");
-    minutesEl.textContent = String(minutes).padStart(2, "0");
-    secondsEl.textContent = String(seconds).padStart(2, "0");
+    const diff = Math.max(0, new Date() - START_DATE);
+    daysEl.textContent = Math.floor(diff / 86400000).toLocaleString("en-US");
+    hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+    minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+    secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
   }
   setInterval(updateCounter, 1000);
   updateCounter();
 
-  // Audio Player Controls (Local MP3: bgAudio)
   function syncMusicUI(isPlaying) {
     if (musicPlayIcon) musicPlayIcon.textContent = isPlaying ? "❚❚" : "▶";
     if (musicStatus) musicStatus.textContent = isPlaying ? "شغالة دلوقتي" : "جاهزة للتشغيل";
@@ -129,12 +134,30 @@
     if (musicWave) musicWave.classList.remove("playing");
   });
 
+  function armFirstInteractionAutoplay() {
+    const handler = async () => {
+      if (autoplayUnlockedOnce || !bgAudio || !bgAudio.paused) return;
+      const ok = await tryAutoPlay();
+      if (ok) {
+        document.removeEventListener("pointerdown", handler);
+        document.removeEventListener("touchstart", handler);
+        document.removeEventListener("keydown", handler);
+      }
+    };
+    document.addEventListener("pointerdown", handler, { passive: true });
+    document.addEventListener("touchstart", handler, { passive: true });
+    document.addEventListener("keydown", handler);
+  }
+  armFirstInteractionAutoplay();
+
   musicToggleBtn?.addEventListener("click", async () => {
     if (!bgAudio) return;
     if (bgAudio.paused) {
       if (musicStatus) musicStatus.textContent = "جاري التشغيل...";
       try {
+        if (bgAudio.readyState === 0) bgAudio.load();
         await bgAudio.play();
+        autoplayUnlockedOnce = true;
       } catch (_) {
         if (musicPlayIcon) musicPlayIcon.textContent = "▶";
         if (musicStatus) musicStatus.textContent = "اضغط تاني للتشغيل";
@@ -158,7 +181,6 @@
     if (volIcon) volIcon.textContent = bgAudio.muted ? "🔇" : "🔊";
   });
 
-  // Final Letter Envelope
   function toggleEnvelope() {
     if (!envelopeWrapper) return;
     const isOpen = envelopeWrapper.classList.toggle("open");
@@ -179,7 +201,6 @@
   });
   toggleLetterBtn?.addEventListener("click", toggleEnvelope);
 
-  // Scroll Reveal
   function initReveals() {
     const els = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -200,7 +221,6 @@
     els.forEach((el) => observer.observe(el));
   }
 
-  // Lightbox
   function initLightbox() {
     const frames = Array.from(document.querySelectorAll(".photo-frame[data-lightbox-src]"));
     galleryItems = frames.map((frame) => ({
@@ -251,7 +271,6 @@
     if (e.target === lightboxModal) closeLightbox();
   });
 
-  // Subtle Ambient Canvas Stars
   const canvas = document.getElementById("bgCanvas");
   const ctx = canvas?.getContext("2d");
   let stars = [];

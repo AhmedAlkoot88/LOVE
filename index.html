@@ -1,3 +1,901 @@
+
+Conversation with Gemini
+طيب متبعتلي الاندكس متعدل وملف ال اسكربت
+
+اتفضل، جهزتلك النسختين النهائيتين معًا (index.html وscript.js) وكمان جمعتهم في ملف مضغوط واحد لسهولة الاستبدال:
+
+LOVE_index_and_script_fixed.zip (يحتوي على index.html وscript.js)
+
+index.html (محدّث على ./song.mp3?v=2 وpreload="none" لكسر الكاش وتقليل تعليق التحميل على الموبايل، مع الحفاظ على مسارات images/01.jpg–24.jpg)
+
+script.js (مربوط بالكامل بـ bgAudio وأحداث playing / pause / error، ويشمل الباسورد 22062023 والعداد والظرف واللايت بوكس)
+
+ZIP icon
+LOVE_index_and_script_fixed
+ ZIP 
+HTML icon
+index
+ HTML 
+JS icon
+script
+ JS 
+خطوات الرفع
+استبدل index.html وscript.js في جذر مستودع LOVE (مع بقاء song.mp3 في الجذر والصور داخل images/).
+
+اعمل Commit وPush على main وانتظر اكتمال النشر على [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/).
+
+افتح الرابط على الموبايل في وضع Incognito، أدخل الباسورد، واضغط على زر ▶.
+
+انا هبدل ملف الاندكس اعمل اي تاني
+
+بعد ما تبدّل index.html، لازم تبدّل script.js كمان بنفس النسخة اللي بعتهالك (src="./song.mp3?v=2" لوحده مش كفاية، لأن الكود القديم في script.js ممكن يفضل ماسك المشغل أو يسيبه معلق).
+
+الخطوات الباقية
+بدّل script.js مع index.html في جذر مستودع LOVE (وخلّي song.mp3 في الجذر والصور جوه images/).
+
+اعمل Commit وPush على الفرع main من GitHub Desktop أو VS Code.
+
+استنى النشر يخلص لحد ما يظهر Success على [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/).
+
+اختبر على الموبايل في تبويب Incognito (أو امسح كاش الموقع)، اكتب الباسورد 22062023، وبعدين دوس على زر ▶ بإيدك.
+
+لو بعد الـ Push لسه المشغل على الموبايل معلق، قولي هل بيطلع «تعذر تحميل الملف» ولا «اضغط تاني للتشغيل» ولا بيفضل «جاري التحميل...».
+
+هات script.js ملف
+
+تم تجهيز ملف script.js محليًا في مساحة العمل.
+
+[file-tag: code-generated-file-b042e6af-a0df-4e99-8086-bc6c28d70f16]
+
+لو احتجت أي تعديل إضافي جوه الكود (زي إضافة مسار بديل للصوت أو تعديل العداد)، قولي وهطبّقه فورًا.
+
+نفس الشئ
+
+السبب واضح في الصورة: الموبايل لسه فاتح nedalkoot88.github.io مش [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/)، ولسه المشغل كاتب «جاري التحميل...». طول ما الموبايل بيفتح الدومين ده، أي تعديل بترفعه على AhmedAlkoot88/LOVE مش هيظهر هنا.   
+1002706556.jpg
+
+اعمل دول بالترتيب:
+
+افتح في متصفح الموبايل الرابط الكامل [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/) مباشرة (يفضل في تبويب Incognito).
+
+لو لسه على نفس الدومين nedalkoot88.github.io، راجع مستودع nedalkoot88.github.io على GitHub وتأكد إن song.mp3 وindex.html وscript.js المحدثين مرفوعين هناك مش في LOVE بس.   
+1002706556.jpg
+
+بعد فتح الرابط الصح وإدخال الباسورد، اضغط على زر ▶ بإيدك (مش تلقائي).
+
+لو فتحت [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/) على الموبايل ولسه واقف، صورلي شريط العنوان مع رسالة الحالة اللي تحت اسم الأغنية.
+
+Https://ahmedalkoot88.github.io/LOVE/ مش شغال صوت
+
+طالما وصلنا لـ [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/) وsong.mp3 اشتغل مباشر قبل كده، فالمشكلة دلوقتي محصورة في حاجة واحدة من دول: إما النسخة القديمة لسه متكيشة على الموبايل/المتصفح، أو في مشكلة في ترميز/استجابة الـ <audio> جوه الصفحة.
+
+خطوات حاسمة وسريعة (بدون لف)
+اختبر الرابط المباشر على نفس الدومين الآن: افتح [https://ahmedalkoot88.github.io/LOVE/song.mp3](https://ahmedalkoot88.github.io/LOVE/song.mp3) في تبويب Incognito على الفون. لو اشتغل يبقى الملف سليم 100% ومفيش مشكلة سيرفر.
+
+تأكد من وصول التعديلات فعلًا للـ main: افتح index.html وscript.js من جوه GitHub (مش من جهازك) وتأكد إن index.html فيه ./song.mp3?v=2 وpreload="none" وإن script.js هو النسخة المحدثة اللي فيها bgAudio (لو في أي build لسه شغال في Actions استنى يخلص أخضر).
+
+إجبار الموبايل يسيب الكاش:
+
+على Chrome/Edge للموبايل: افتح الموقع ← اضغط على ⋮ ← Site settings ← Clear & reset (أو Delete site data).
+
+على Safari (iPhone): اقفل التبويب تمامًا، ولو في Service Worker أو كاش قديم افتح في Private Browsing.
+
+جرّب حل بديل لو لسه صامت بعد الضغط على ▶:
+
+أحيانًا بعض متصفحات الموبايل بتعلق مع preload="none" أو مع query string معين في بعض الـ proxies. جرّب تخليها في index.html:
+
+HTML
+<audio id="bgAudio" src="song.mp3" loop preload="metadata" playsinline></audio>
+وبدّل script.js لرفع v=3 وقت التشغيل أو جرّب تشغّل الصوت من زر التشغيل بعد إدخال الباسورد مباشرة وشوف الحالة بتتغير لإيه: هل بتفضل «جاري التحميل...» ولا بتدي «تعذر تحميل الملف» ولا «اضغط تاني للتشغيل»؟
+
+لو عايز نعرف السبب في ثانية
+افتح DevTools (F12) على الكمبيوتر لنفس الرابط [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/)، وروح على Network ثم Media (أو فلتر mp3) واضغط تشغيل؛ قولي:
+
+إيه Status بتاع song.mp3 (مثلاً 200 ولا 206 ولا 404)؟
+
+وإيه Type / Content-Type؟
+
+الصوت شغال تمام
+
+الحمد لله، خبر ممتاز جدًا! كده المشكلة اتحلت نهائيًا والموقع شغال بالصوت على الموبايل والكمبيوتر.
+
+لو حابب تراجع حاجة بسيطة قبل ما تقفل الموضوع:
+
+اتأكد إنك لو عدّلت ملفات تانية مستقبلًا وعايز تضمن إن التحديث يوصل فورًا، تغيّر رقم النسخة (?v=3 مثلاً) أو تمسح الكاش.
+
+افتح الموقع من شبكة بيانات الموبايل (4G/5G) مرة كمان بجانب Wi-Fi عشان تتأكد إن التحميل سلس في الحالتين.
+
+مبروك على الموقع، وربنا يتمملك على خير! تحب نضيف أي لمسة أخيرة أو تعديل في الصفحات؟
+
+لا الصوت شغال في اللينك اللي بعته بس مش مع الموقع
+
+تمام، كده الصورة وضحت: اللينك المباشر لـ song.mp3 شغال تمام، لكن جوه الموقع نفسه لسه مش بيشتغل.
+
+السبب في الحالة دي غالبًا بيكون واحد من 3 حاجات جوه كود الصفحة أو الكاش:
+
+الكاش أو الـ src في index.html: لو المتصفح لسه ماسك نسخة قديمة من index.html أو script.js، المشغل مش هيشوف song.mp3 بالشكل الصح.
+
+تعارض في script.js: ممكن يكون في كود قديم أو سطر بيحاول يشتغل قبل فتح الموقع بالباسورد (22062023)، أو زر التشغيل مش مرتبط صح بـ bgAudio.
+
+مشكلة وقت التفاعل على الموبايل: المتصفح بيسمح بتشغيل الصوت لما يحصل ضغط مباشر من المستخدم بعد ظهور المشغل.
+
+حل مباشر وسريع نجرّبه دلوقتي
+في index.html، اتأكد إن سطر الصوت بالشكل ده (وغيّر الرقم لـ v=3 لو كنت مستخدم v=2 قبل كده):
+
+HTML
+<audio id="bgAudio" src="./song.mp3?v=3" loop preload="metadata" playsinline></audio>
+في script.js، خلّي زر التشغيل يعمل load() لو readyState === 0 قبل play()، واطبع رسالة خطأ واضحة لو فشل:
+
+JavaScript
+const bgAudio = document.getElementById('bgAudio');
+const musicToggleBtn = document.getElementById('musicToggleBtn');
+const musicStatus = document.getElementById('musicStatus');
+
+musicToggleBtn?.addEventListener('click', async () => {
+  if (!bgAudio) return;
+  try {
+    if (bgAudio.paused) {
+      if (bgAudio.readyState === 0) bgAudio.load();
+      await bgAudio.play();
+      if (musicStatus) musicStatus.textContent = 'شغال الآن';
+    } else {
+      bgAudio.pause();
+      if (musicStatus) musicStatus.textContent = 'متوقف مؤقتًا';
+    }
+  } catch (err) {
+    console.error('Audio play error:', err);
+    if (musicStatus) musicStatus.textContent = 'تعذر التشغيل — اضغط مرة أخرى';
+  }
+});
+ارفع التعديل، استنى النشر يخلص، وافتح الموقع في نافذة خاصة (Incognito) على الموبايل.
+
+لو لسه واقف، بيظهرلك إيه تحت اسم الأغنية بعد ما تضغط على زر التشغيل (جاري التحميل... ولا تعذر التشغيل ولا مفيش أي تغيير)؟
+
+انا عدلت الاندكس سهل بس الجافا مش عارف
+
+ولا يهمك، هنعملها بأبسط طريقة من موقع GitHub نفسه من غير أي أدوات أو برامج:
+
+خطوات استبدال script.js على GitHub
+افتح مستودع AhmedAlkoot88/LOVE على الفرع main واضغط على ملف script.js.
+
+اضغط على أيقونة القلم (Edit this file) في أعلى يمين الملف.
+
+حدّد كل الكود القديم (Ctrl + A أو Cmd + A) واحذفه، ثم الصق النسخة الجاهزة دي بالكامل:
+
+JavaScript
+(function () {
+  "use strict";
+
+  const CORRECT_PASSWORD = "22062023";
+  const START_DATE = new Date("2023-06-22T12:00:00");
+
+  const body = document.body;
+  const passwordScreen = document.getElementById("passwordScreen");
+  const passwordForm = document.getElementById("passwordForm");
+  const passwordInput = document.getElementById("passwordInput");
+  const togglePasswordVisibility = document.getElementById("togglePasswordVisibility");
+  const passwordError = document.getElementById("passwordError");
+  const mainContent = document.getElementById("mainContent");
+  const musicPlayer = document.getElementById("musicPlayer");
+
+  const bgAudio = document.getElementById("bgAudio");
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+  const musicPlayIcon = document.getElementById("musicPlayIcon");
+  const musicStatus = document.getElementById("musicStatus");
+  const musicWave = document.getElementById("musicWave");
+  const volumeSlider = document.getElementById("volumeSlider");
+  const volIcon = document.getElementById("volIcon");
+
+  const envelopeWrapper = document.getElementById("envelopeWrapper");
+  const toggleLetterBtn = document.getElementById("toggleLetterBtn");
+  const envelopeHint = document.getElementById("envelopeHint");
+
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxPlaceholder = document.getElementById("lightboxPlaceholder");
+  const lightboxPlaceholderText = document.getElementById("lightboxPlaceholderText");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+
+  let galleryItems = [];
+  let currentLightboxIndex = 0;
+
+  togglePasswordVisibility?.addEventListener("click", () => {
+    if (!passwordInput) return;
+    passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+  });
+
+  function unlockSite() {
+    body.classList.remove("locked");
+    if (passwordScreen) {
+      passwordScreen.style.opacity = "0";
+      passwordScreen.style.pointerEvents = "none";
+      setTimeout(() => {
+        passwordScreen.style.display = "none";
+      }, 400);
+    }
+    if (mainContent) {
+      mainContent.classList.remove("hidden-site");
+      mainContent.setAttribute("aria-hidden", "false");
+    }
+    if (musicPlayer) {
+      musicPlayer.classList.remove("hidden-player");
+    }
+    if (bgAudio) {
+      bgAudio.preload = "metadata";
+      try {
+        bgAudio.load();
+      } catch (_) {}
+    }
+    initReveals();
+    initLightbox();
+    updateCounter();
+  }
+
+  passwordForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = (passwordInput?.value || "").trim();
+    if (val === CORRECT_PASSWORD) {
+      if (passwordError) passwordError.textContent = "";
+      unlockSite();
+    } else if (passwordError) {
+      passwordError.textContent = "كلمة المرور غير صحيحة… جرب تاريخ البداية";
+    }
+  });
+
+  function updateCounter() {
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    const diff = Math.max(0, new Date() - START_DATE);
+    daysEl.textContent = Math.floor(diff / 86400000).toLocaleString("en-US");
+    hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+    minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+    secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+  }
+  setInterval(updateCounter, 1000);
+  updateCounter();
+
+  function syncMusicUI(isPlaying) {
+    if (musicPlayIcon) musicPlayIcon.textContent = isPlaying ? "❚❚" : "▶";
+    if (musicStatus) musicStatus.textContent = isPlaying ? "شغالة دلوقتي" : "جاهزة للتشغيل";
+    if (musicWave) musicWave.classList.toggle("playing", isPlaying);
+  }
+
+  if (bgAudio && volumeSlider) {
+    bgAudio.volume = Number(volumeSlider.value) / 100;
+  }
+
+  bgAudio?.addEventListener("playing", () => syncMusicUI(true));
+  bgAudio?.addEventListener("pause", () => syncMusicUI(false));
+  bgAudio?.addEventListener("ended", () => syncMusicUI(false));
+  bgAudio?.addEventListener("error", () => {
+    if (musicPlayIcon) musicPlayIcon.textContent = "▶";
+    if (musicStatus) musicStatus.textContent = "تعذر تحميل الملف";
+    if (musicWave) musicWave.classList.remove("playing");
+  });
+
+  musicToggleBtn?.addEventListener("click", async () => {
+    if (!bgAudio) return;
+    if (bgAudio.paused) {
+      if (musicStatus) musicStatus.textContent = "جاري التشغيل...";
+      try {
+        if (bgAudio.readyState === 0) bgAudio.load();
+        await bgAudio.play();
+      } catch (_) {
+        if (musicPlayIcon) musicPlayIcon.textContent = "▶";
+        if (musicStatus) musicStatus.textContent = "اضغط تاني للتشغيل";
+      }
+    } else {
+      bgAudio.pause();
+    }
+  });
+
+  volumeSlider?.addEventListener("input", () => {
+    if (!bgAudio) return;
+    const val = Number(volumeSlider.value);
+    bgAudio.volume = val / 100;
+    bgAudio.muted = val === 0;
+    if (volIcon) volIcon.textContent = val === 0 ? "🔇" : "🔊";
+  });
+
+  volIcon?.addEventListener("click", () => {
+    if (!bgAudio) return;
+    bgAudio.muted = !bgAudio.muted;
+    if (volIcon) volIcon.textContent = bgAudio.muted ? "🔇" : "🔊";
+  });
+
+  function toggleEnvelope() {
+    if (!envelopeWrapper) return;
+    const isOpen = envelopeWrapper.classList.toggle("open");
+    if (toggleLetterBtn) {
+      toggleLetterBtn.textContent = isOpen ? "إغلاق الرسالة 💌" : "افتحي الرسالة 💌";
+    }
+    if (envelopeHint) {
+      envelopeHint.textContent = isOpen ? "اقرأيها على مهلك ❤️" : "اضغطي على الظرف عشان تفتحي الرسالة ❤️";
+    }
+  }
+
+  envelopeWrapper?.addEventListener("click", toggleEnvelope);
+  envelopeWrapper?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleEnvelope();
+    }
+  });
+  toggleLetterBtn?.addEventListener("click", toggleEnvelope);
+
+  function initReveals() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => observer.observe(el));
+  }
+
+  function initLightbox() {
+    const frames = Array.from(document.querySelectorAll(".photo-frame[data-lightbox-src]"));
+    galleryItems = frames.map((frame) => ({
+      src: frame.getAttribute("data-lightbox-src") || "",
+      caption: frame.getAttribute("data-lightbox-caption") || "",
+    }));
+
+    frames.forEach((frame, idx) => {
+      frame.addEventListener("click", () => openLightbox(idx));
+    });
+  }
+
+  function openLightbox(index) {
+    if (!lightboxModal || !galleryItems.length) return;
+    currentLightboxIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[currentLightboxIndex];
+
+    if (lightboxCaption) lightboxCaption.textContent = item.caption;
+    if (lightboxPlaceholder) lightboxPlaceholder.style.display = "none";
+    if (lightboxImg) {
+      lightboxImg.style.display = "block";
+      lightboxImg.onerror = () => {
+        lightboxImg.style.display = "none";
+        if (lightboxPlaceholder) {
+          lightboxPlaceholder.style.display = "flex";
+          if (lightboxPlaceholderText) {
+            lightboxPlaceholderText.textContent = "لم يتم العثور على الصورة: " + item.src;
+          }
+        }
+      };
+      lightboxImg.src = item.src;
+    }
+
+    lightboxModal.classList.add("active");
+    lightboxModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.remove("active");
+    lightboxModal.setAttribute("aria-hidden", "true");
+  }
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => openLightbox(currentLightboxIndex - 1));
+  lightboxNext?.addEventListener("click", () => openLightbox(currentLightboxIndex + 1));
+  lightboxModal?.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+
+  const canvas = document.getElementById("bgCanvas");
+  const ctx = canvas?.getContext("2d");
+  let stars = [];
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 18000));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.6 + 0.4,
+      a: Math.random(),
+      da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+    }));
+  }
+
+  function drawStars() {
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      s.a += s.da;
+      if (s.a <= 0.1 || s.a >= 0.95) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 214, 150, ${s.a.toFixed(2)})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(drawStars);
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  drawStars();
+})();
+اضغط Commit changes... ثم Commit changes، واستنى تبويب Actions يبقى أخضر.
+
+افتح [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/) على الموبايل في وضع خاص (Incognito)، أدخل الباسورد 22062023، واضغط على ▶.
+
+لو ظهر لك أي خطأ أثناء الحفظ أو بعد النشر، قولي الرسالة اللي ظهرت بالضبط.
+
+فين التعديل
+
+في الصورة ظاهر إن index.html اتحدث من 4 دقائق (Update index.html) والـ Deployment أخضر (github-pages 3 minutes ago)، لكن script.js لسه آخر تعديل عليه من 10 دقائق (EDIT) — يعني التعديل اللي بعتهولك لسه ما اتلصقش جوه script.js.   
+JPG
+
+عشان يظهر وتطبّقه في ثانية:
+
+اضغط على script.js في القائمة.
+
+اضغط على أيقونة القلم (Edit this file).
+
+امسح القديم (Ctrl + A ثم Backspace) والصق نسخة script.js اللي بعتهالك في الرد اللي فات بالكامل.
+
+اضغط Commit changes... ثم Commit changes، واستنى ثواني لحد ما Deployments تتحدث أخضر.
+
+بعدها افتح [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/) على الموبايل في Incognito، أدخل الباسورد 22062023، واضغط على ▶.
+
+بدوس مش بدخل
+
+ولا يهمك، ده طبيعي جدًا لو الصفحة كانت بتحمّل أو الماوس واقف على script.js من غير ما يفتح. جرّب الطريقة الأسرع دي من غير ضغط على اسم الملف:   
+JPG
+
+1. افتح الملف بالرابط المباشر
+اضغط على شريط العنوان في المتصفح واكتب:
+[https://github.com/AhmedAlkoot88/LOVE/edit/main/script.js](https://github.com/AhmedAlkoot88/LOVE/edit/main/script.js)
+
+ده هيدخلك على صفحة التعديل فورًا (لو طلع 404، افتح [https://github.com/AhmedAlkoot88/LOVE/blob/main/script.js](https://github.com/AhmedAlkoot88/LOVE/blob/main/script.js) الأول ثم اضغط أيقونة القلم).
+
+2. لو script.js مش راضي يتعدل من المتصفح (بديل أسرع)
+ارفع ملف script.js الجديد من جهازك مباشرة عبر Add file → Upload files في صفحة المستودع LOVE (هيستبدل القديم لو بنفس الاسم).   
+JPG
+
+أو اكتب في شريط البحث فوق الملفات script.js عشان يفتح بسرعة.
+
+3. بعد الحفظ
+اضغط Commit changes... ثم Commit changes.
+
+استنى لحد ما علامة github-pages الخضراء تتحدث.   
+JPG
+
+افتح [https://ahmedalkoot88.github.io/LOVE/](https://ahmedalkoot88.github.io/LOVE/) على الموبايل في Incognito، اكتب الباسورد 22062023، وجرّب زر ▶.
+
+لو طلعلك أي رسالة أو صفحة مختلفة لما فتحت الرابط المباشر، صورها لي وهكمل معاك.
+
+اشتغل بس لازم ادوس تشغيل عايزها تشتغل لوحدها
+
+تقدر تحاول تخليها تشتغل لوحدها بعد إدخال كلمة المرور (22062023)، لكن عمليًا المتصفحات (خصوصًا الموبايل وSafari وChrome) بتمنع التشغيل التلقائي للصوت إلا لو في تفاعل مباشر من المستخدم. في حالتك، الضغط على زر «افتح حكايتنا ❤️» أحيانًا بيتحسب كتفاعل، وأحيانًا بيتمنع لأن التحويل بيحصل داخل submit، فالأفضل نعمل محاولة تشغيل تلقائي داخل unlockSite() مع fallback تلقائي على أول لمسة/ضغطة في الصفحة لو المتصفح منعها.
+
+التعديل المطلوب في script.js
+في index.html خلّي وسم الصوت كالتالي (عشان التحميل يبدأ أسرع وقت الفتح):
+
+HTML
+<audio id="bgAudio" src="./song.mp3?v=3" loop preload="auto" playsinline></audio>
+في script.js، عدّل دالة unlockSite() وضيف tryAutoPlay() والـ fallback بعد bgAudio listeners:
+
+JavaScript
+  let autoplayUnlockedOnce = false;
+
+  async function tryAutoPlay() {
+    if (!bgAudio) return false;
+    try {
+      if (bgAudio.readyState === 0) bgAudio.load();
+      await bgAudio.play();
+      autoplayUnlockedOnce = true;
+      return true;
+    } catch (_) {
+      if (musicStatus && bgAudio.paused) {
+        musicStatus.textContent = "اضغطي تشغيل للصوت";
+      }
+      return false;
+    }
+  }
+
+  function unlockSite() {
+    body.classList.remove("locked");
+    if (passwordScreen) {
+      passwordScreen.style.opacity = "0";
+      passwordScreen.style.pointerEvents = "none";
+      setTimeout(() => {
+        passwordScreen.style.display = "none";
+      }, 400);
+    }
+    if (mainContent) {
+      mainContent.classList.remove("hidden-site");
+      mainContent.setAttribute("aria-hidden", "false");
+    }
+    if (musicPlayer) {
+      musicPlayer.classList.remove("hidden-player");
+    }
+    if (bgAudio) {
+      bgAudio.preload = "auto";
+      try {
+        bgAudio.load();
+      } catch (_) {}
+      // محاولة تشغيل تلقائي فور فتح الموقع
+      setTimeout(() => {
+        tryAutoPlay();
+      }, 150);
+    }
+    initReveals();
+    initLightbox();
+    updateCounter();
+  }
+وضيف الجزء ده تحت مستمعات bgAudio عشان لو المتصفح منع التشغيل التلقائي لحظة الفتح، يشتغل لوحده مع أول لمسة أو سكرول في الصفحة (بدون ما تضطر تدوس على زر ▶ مخصوص):
+
+JavaScript
+  function armFirstInteractionAutoplay() {
+    const handler = async () => {
+      if (autoplayUnlockedOnce || !bgAudio || !bgAudio.paused) return;
+      const ok = await tryAutoPlay();
+      if (ok) {
+        document.removeEventListener("pointerdown", handler);
+        document.removeEventListener("touchstart", handler);
+        document.removeEventListener("keydown", handler);
+      }
+    };
+    document.addEventListener("pointerdown", handler, { passive: true });
+    document.addEventListener("touchstart", handler, { passive: true });
+    document.addEventListener("keydown", handler);
+  }
+  armFirstInteractionAutoplay();
+ملاحظة مهمة
+على بعض أجهزة iPhone / Safari أو لو المتصفح مفعّل وضع توفير البيانات، ممكن يفضل يطلب ضغطة مباشرة على زر الصوت حتى بعد التعديل ده — وده قيد من المتصفح نفسه مش من الكود.
+
+بعد الرفع، اختبر في Incognito وادخل الباسورد 22062023 وشوف هل بيشتغل فورًا ولا مع أول لمسة.
+
+ابعتلي ملف الجافا كامل طيب
+
+تم تحديث ملف script.js بالكامل ليشمل محاولة التشغيل التلقائي فور فتح الموقع بالباسورد (22062023)، بالإضافة إلى تشغيل تلقائي عند أول لمسة أو ضغطة في الصفحة لو المتصفح منع التشغيل الفوري.
+
+JS icon
+script
+(function () {
+  "use strict";
+
+  const CORRECT_PASSWORD = "22062023";
+  const START_DATE = new Date("2023-06-22T12:00:00");
+
+  const body = document.body;
+  const passwordScreen = document.getElementById("passwordScreen");
+  const passwordForm = document.getElementById("passwordForm");
+  const passwordInput = document.getElementById("passwordInput");
+  const togglePasswordVisibility = document.getElementById("togglePasswordVisibility");
+  const passwordError = document.getElementById("passwordError");
+  const mainContent = document.getElementById("mainContent");
+  const musicPlayer = document.getElementById("musicPlayer");
+
+  const bgAudio = document.getElementById("bgAudio");
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+  const musicPlayIcon = document.getElementById("musicPlayIcon");
+  const musicStatus = document.getElementById("musicStatus");
+  const musicWave = document.getElementById("musicWave");
+  const volumeSlider = document.getElementById("volumeSlider");
+  const volIcon = document.getElementById("volIcon");
+
+  const envelopeWrapper = document.getElementById("envelopeWrapper");
+  const toggleLetterBtn = document.getElementById("toggleLetterBtn");
+  const envelopeHint = document.getElementById("envelopeHint");
+
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxPlaceholder = document.getElementById("lightboxPlaceholder");
+  const lightboxPlaceholderText = document.getElementById("lightboxPlaceholderText");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+
+  let galleryItems = [];
+  let currentLightboxIndex = 0;
+  let autoplayUnlockedOnce = false;
+
+  togglePasswordVisibility?.addEventListener("click", () => {
+    if (!passwordInput) return;
+    passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+  });
+
+  async function tryAutoPlay() {
+    if (!bgAudio) return false;
+    try {
+      if (bgAudio.readyState === 0) bgAudio.load();
+      await bgAudio.play();
+      autoplayUnlockedOnce = true;
+      return true;
+    } catch (_) {
+      if (musicStatus && bgAudio.paused) {
+        musicStatus.textContent = "اضغطي تشغيل للصوت";
+      }
+      return false;
+    }
+  }
+
+  function unlockSite() {
+    body.classList.remove("locked");
+    if (passwordScreen) {
+      passwordScreen.style.opacity = "0";
+      passwordScreen.style.pointerEvents = "none";
+      setTimeout(() => {
+        passwordScreen.style.display = "none";
+      }, 400);
+    }
+    if (mainContent) {
+      mainContent.classList.remove("hidden-site");
+      mainContent.setAttribute("aria-hidden", "false");
+    }
+    if (musicPlayer) {
+      musicPlayer.classList.remove("hidden-player");
+    }
+    if (bgAudio) {
+      bgAudio.preload = "auto";
+      try {
+        bgAudio.load();
+      } catch (_) {}
+      setTimeout(() => {
+        tryAutoPlay();
+      }, 150);
+    }
+    initReveals();
+    initLightbox();
+    updateCounter();
+  }
+
+  passwordForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = (passwordInput?.value || "").trim();
+    if (val === CORRECT_PASSWORD) {
+      if (passwordError) passwordError.textContent = "";
+      unlockSite();
+    } else if (passwordError) {
+      passwordError.textContent = "كلمة المرور غير صحيحة… جرب تاريخ البداية";
+    }
+  });
+
+  function updateCounter() {
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    const diff = Math.max(0, new Date() - START_DATE);
+    daysEl.textContent = Math.floor(diff / 86400000).toLocaleString("en-US");
+    hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+    minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+    secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+  }
+  setInterval(updateCounter, 1000);
+  updateCounter();
+
+  function syncMusicUI(isPlaying) {
+    if (musicPlayIcon) musicPlayIcon.textContent = isPlaying ? "❚❚" : "▶";
+    if (musicStatus) musicStatus.textContent = isPlaying ? "شغالة دلوقتي" : "جاهزة للتشغيل";
+    if (musicWave) musicWave.classList.toggle("playing", isPlaying);
+  }
+
+  if (bgAudio && volumeSlider) {
+    bgAudio.volume = Number(volumeSlider.value) / 100;
+  }
+
+  bgAudio?.addEventListener("playing", () => syncMusicUI(true));
+  bgAudio?.addEventListener("pause", () => syncMusicUI(false));
+  bgAudio?.addEventListener("ended", () => syncMusicUI(false));
+  bgAudio?.addEventListener("error", () => {
+    if (musicPlayIcon) musicPlayIcon.textContent = "▶";
+    if (musicStatus) musicStatus.textContent = "تعذر تحميل الملف";
+    if (musicWave) musicWave.classList.remove("playing");
+  });
+
+  function armFirstInteractionAutoplay() {
+    const handler = async () => {
+      if (autoplayUnlockedOnce || !bgAudio || !bgAudio.paused) return;
+      const ok = await tryAutoPlay();
+      if (ok) {
+        document.removeEventListener("pointerdown", handler);
+        document.removeEventListener("touchstart", handler);
+        document.removeEventListener("keydown", handler);
+      }
+    };
+    document.addEventListener("pointerdown", handler, { passive: true });
+    document.addEventListener("touchstart", handler, { passive: true });
+    document.addEventListener("keydown", handler);
+  }
+  armFirstInteractionAutoplay();
+
+  musicToggleBtn?.addEventListener("click", async () => {
+    if (!bgAudio) return;
+    if (bgAudio.paused) {
+      if (musicStatus) musicStatus.textContent = "جاري التشغيل...";
+      try {
+        if (bgAudio.readyState === 0) bgAudio.load();
+        await bgAudio.play();
+        autoplayUnlockedOnce = true;
+      } catch (_) {
+        if (musicPlayIcon) musicPlayIcon.textContent = "▶";
+        if (musicStatus) musicStatus.textContent = "اضغط تاني للتشغيل";
+      }
+    } else {
+      bgAudio.pause();
+    }
+  });
+
+  volumeSlider?.addEventListener("input", () => {
+    if (!bgAudio) return;
+    const val = Number(volumeSlider.value);
+    bgAudio.volume = val / 100;
+    bgAudio.muted = val === 0;
+    if (volIcon) volIcon.textContent = val === 0 ? "🔇" : "🔊";
+  });
+
+  volIcon?.addEventListener("click", () => {
+    if (!bgAudio) return;
+    bgAudio.muted = !bgAudio.muted;
+    if (volIcon) volIcon.textContent = bgAudio.muted ? "🔇" : "🔊";
+  });
+
+  function toggleEnvelope() {
+    if (!envelopeWrapper) return;
+    const isOpen = envelopeWrapper.classList.toggle("open");
+    if (toggleLetterBtn) {
+      toggleLetterBtn.textContent = isOpen ? "إغلاق الرسالة 💌" : "افتحي الرسالة 💌";
+    }
+    if (envelopeHint) {
+      envelopeHint.textContent = isOpen ? "اقرأيها على مهلك ❤️" : "اضغطي على الظرف عشان تفتحي الرسالة ❤️";
+    }
+  }
+
+  envelopeWrapper?.addEventListener("click", toggleEnvelope);
+  envelopeWrapper?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleEnvelope();
+    }
+  });
+  toggleLetterBtn?.addEventListener("click", toggleEnvelope);
+
+  function initReveals() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => observer.observe(el));
+  }
+
+  function initLightbox() {
+    const frames = Array.from(document.querySelectorAll(".photo-frame[data-lightbox-src]"));
+    galleryItems = frames.map((frame) => ({
+      src: frame.getAttribute("data-lightbox-src") || "",
+      caption: frame.getAttribute("data-lightbox-caption") || "",
+    }));
+
+    frames.forEach((frame, idx) => {
+      frame.addEventListener("click", () => openLightbox(idx));
+    });
+  }
+
+  function openLightbox(index) {
+    if (!lightboxModal || !galleryItems.length) return;
+    currentLightboxIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[currentLightboxIndex];
+
+    if (lightboxCaption) lightboxCaption.textContent = item.caption;
+    if (lightboxPlaceholder) lightboxPlaceholder.style.display = "none";
+    if (lightboxImg) {
+      lightboxImg.style.display = "block";
+      lightboxImg.onerror = () => {
+        lightboxImg.style.display = "none";
+        if (lightboxPlaceholder) {
+          lightboxPlaceholder.style.display = "flex";
+          if (lightboxPlaceholderText) {
+            lightboxPlaceholderText.textContent = "لم يتم العثور على الصورة: " + item.src;
+          }
+        }
+      };
+      lightboxImg.src = item.src;
+    }
+
+    lightboxModal.classList.add("active");
+    lightboxModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.remove("active");
+    lightboxModal.setAttribute("aria-hidden", "true");
+  }
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => openLightbox(currentLightboxIndex - 1));
+  lightboxNext?.addEventListener("click", () => openLightbox(currentLightboxIndex + 1));
+  lightboxModal?.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+
+  const canvas = document.getElementById("bgCanvas");
+  const ctx = canvas?.getContext("2d");
+  let stars = [];
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 18000));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.6 + 0.4,
+      a: Math.random(),
+      da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+    }));
+  }
+
+  function drawStars() {
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      s.a += s.da;
+      if (s.a <= 0.1 || s.a >= 0.95) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 214, 150, ${s.a.toFixed(2)})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(drawStars);
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  drawStars();
+})();
+للتطبيق السريع
+ارفع script.js الجديد ليحل محل القديم في مستودع LOVE، ثم انتظر اكتمال النشر على GitHub Pages.
+
+افتح الموقع على الموبايل في نافذة خاصة (Incognito)، أدخل الباسورد، وجرّب؛ ولو المتصفح أوقف التشغيل التلقائي لحظة الفتح، هيبدأ مع أول لمسة في الصفحة.
+
+هات بالمره الاندكس بقاا كامل
+
+اتفضل ملف index.html كامل بعد التحديث (محدّث على ./song.mp3?v=3 مع preload="auto" playsinline ومتوافق مع script.js الجديد):
+
+HTML icon
+index
+ HTML 
+HTML
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -464,7 +1362,7 @@
        FIXED MUSIC PLAYER (Local MP3 Audio: song.mp3)
        ========================================================= -->
   <div id="musicPlayer" class="music-player hidden-player" aria-label="مشغل الموسيقى">
-    <audio id="bgAudio" src="./song.mp3?v=3" loop preload="none"></audio>
+    <audio id="bgAudio" src="./song.mp3?v=3" loop preload="auto" playsinline></audio>
 
     <button type="button" id="musicToggleBtn" class="music-play-btn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف الموسيقى">
       <span id="musicPlayIcon">▶</span>
@@ -505,3 +1403,525 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+Limit reached. Resets at 07:08
+Limit reached · Resets at 07:08
+See usage
+Upgrade
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analysing
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Story ❤️ | A Story Written by Two Hearts</title>
+  <meta name="description" content="A romantic interactive love story timeline written by two hearts." />
+
+  <!-- Google Fonts: Arabic & Romantic Luxury Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Ambient Floating Canvas (Stars & Glowing Hearts) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="floating-hearts-layer" id="floatingHeartsLayer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. PASSWORD / INTRO SCREEN
+       ========================================================= -->
+  <section id="passwordScreen" class="password-screen" aria-label="شاشة الدخول">
+    <div class="password-overlay-glow"></div>
+    <div class="password-card">
+      <div class="lock-icon-wrap">
+        <span class="pulse-heart">❤</span>
+      </div>
+      <h1 class="brand-title en-font">Our Love Story <span class="title-heart">❤️</span></h1>
+      <p class="brand-subtitle en-serif">A Story Written by Two Hearts</p>
+
+      <div class="gold-divider">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+
+      <p class="star-quote en-serif">
+        “Some stories are written in the stars… ours started with a moment.”
+      </p>
+
+      <form id="passwordForm" class="password-form" autocomplete="off">
+        <div class="input-group">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="أدخل كلمة المرور..."
+            inputmode="numeric"
+            maxlength="20"
+            aria-label="كلمة المرور"
+          />
+          <button type="button" id="togglePasswordVisibility" class="eye-btn" title="إظهار / إخفاء" aria-label="إظهار أو إخفاء كلمة المرور">
+            👁
+          </button>
+        </div>
+
+        <p id="passwordError" class="password-error" role="alert"></p>
+
+        <button type="submit" id="unlockBtn" class="unlock-btn">
+          <span>افتح حكايتنا ❤️</span>
+        </button>
+      </form>
+
+      <p class="hint-text">تلميح صغير: تاريخ اليوم اللي بدأت فيه حكايتنا</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN EXPERIENCE (Hidden until unlocked)
+       ========================================================= -->
+  <div id="mainContent" class="main-content hidden-site" aria-hidden="true">
+
+    <!-- Top Floating Navigation Bar -->
+    <nav class="chapter-nav" id="chapterNav" aria-label="التنقل بين الفصول">
+      <div class="nav-brand en-font">Our Love Story ❤️</div>
+      <div class="nav-links">
+        <a href="#hero">البداية</a>
+        <a href="#chapter1">أول مقابلة</a>
+        <a href="#chapter2">أول خروجة</a>
+        <a href="#chapter3">قبل الخطوبة</a>
+        <a href="#chapter4">شراء الدهب</a>
+        <a href="#chapter5">الفرح والخطوبة</a>
+        <a href="#chapter6">أيام الجيش</a>
+        <a href="#chapter7">بعد الجيش</a>
+        <a href="#finalLetter">الرسالة الأخيرة</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="hero" class="hero-section parallax-section">
+      <div class="hero-bg-accent"></div>
+      <div class="container hero-container reveal">
+        <p class="hero-eyebrow en-serif">A Story Written by Two Hearts</p>
+        <h1 class="hero-title en-font">Our Love Story ❤️</h1>
+
+        <div class="gold-divider center-divider">
+          <span></span>
+          <i>❤</i>
+          <span></span>
+        </div>
+
+        <h2 class="hero-quote">
+          «مش مجرد قصة حب… دي أجمل صدفة حصلت في حياتي.»
+        </h2>
+
+        <p class="hero-date-badge">
+          منذ <strong>22 يونيو 2023</strong> – الساعة <strong>12:00 ظهرًا</strong>
+        </p>
+
+        <!-- Live Real-Time Counter -->
+        <div class="counter-grid" id="loveCounter" aria-label="عداد مدة قصتنا">
+          <div class="counter-card">
+            <span class="counter-num" id="days">0</span>
+            <span class="counter-label">يوم</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="hours">00</span>
+            <span class="counter-label">ساعة</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="minutes">00</span>
+            <span class="counter-label">دقيقة</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="seconds">00</span>
+            <span class="counter-label">ثانية</span>
+          </div>
+        </div>
+
+        <a href="#chapter1" class="scroll-down-btn">
+          <span>ابدأ الرحلة</span>
+          <i class="arrow-down">↓</i>
+        </a>
+      </div>
+    </header>
+
+    <!-- TIMELINE -->
+    <main class="timeline-wrapper">
+      <div class="timeline-spine" aria-hidden="true"></div>
+
+      <!-- CHAPTER 1: أول مقابلة -->
+      <section id="chapter1" class="chapter-section chapter-first reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge">الفصل الأول</span>
+            <h2 class="chapter-title">اليوم اللي بدأت فيه حكايتنا</h2>
+            <div class="chapter-meta">
+              <span>📅 22 يونيو 2023</span>
+              <span>•</span>
+              <span>🕛 الساعة 12 ظهرًا</span>
+            </div>
+          </div>
+
+          <div class="single-story-card">
+            <div class="photo-frame portrait-hero" data-lightbox-src="images/01.jpg" data-lightbox-caption="الفصل الأول: أول مقابلة — 22 يونيو 2023، الساعة 12 ظهرًا">
+              <img src="images/01.jpg" alt="أول مقابلة - 22 يونيو 2023" />
+              <div class="photo-overlay"><span>🔍 اضغط للتكبير</span></div>
+            </div>
+            <div class="story-text-box">
+              <p>
+                في اليوم ده، الساعة 12 ظهرًا، ما كنتش أعرف إن لحظة واحدة هتغير حياتي بالشكل ده.
+                كانت مقابلة بسيطة في ظاهرها، لكن من أول نظرة وأول كلمة، حسّيت إن قلبي لقى المكان اللي بيدور عليه من زمان.
+                من اللحظة دي بالذات، بدأت أجمل حكاية في عمري… حكايتنا إحنا الاتنين.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 1 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">✦</span>
+          <p class="interlude-quote">«من يوم ما شوفتك وأنا عرفت إن في حاجة مختلفة.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 2: أول خروجة -->
+      <section id="chapter2" class="chapter-section chapter-second reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge">الفصل الثاني</span>
+            <h2 class="chapter-title">أول خروجة… وأول ذكرى مميزة</h2>
+            <p class="chapter-desc">
+              الضحكة اللي ما بتنتهيش، والوقت اللي عدّى كأنه ثواني، وبداية ذكريات كتير لسه هنعيشها سوا.
+            </p>
+          </div>
+
+          <div class="single-story-card reverse-layout">
+            <div class="photo-frame portrait-hero" data-lightbox-src="images/02.jpg" data-lightbox-caption="الفصل الثاني: أول خروجة وأول ذكرى مميزة">
+              <img src="images/02.jpg" alt="أول خروجة" />
+              <div class="photo-overlay"><span>🔍 اضغط للتكبير</span></div>
+            </div>
+            <div class="story-text-box">
+              <p>
+                أول خروجة لينا كانت مليانة فرحة وتفاصيل صغيرة عمري ما هنساها.
+                كل تفصيلة، كل نظرة، وكل كلمة اتقالت في اليوم ده، لسه محفورة في قلبي وكأنها حصلت إمبارح.
+                يومها اتأكدت إن وجودك جنبي بيخلّي الدنيا أبسط وأجمل بكتير.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 2 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">❤</span>
+          <p class="interlude-quote">«كل صورة فيهم وراها حكاية بحب أعيشها من جديد.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 3: ذكريات قبل الخطوبة (images/03.jpg - images/09.jpg) -->
+      <section id="chapter3" class="chapter-section chapter-gallery reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge">الفصل الثالث</span>
+            <h2 class="chapter-title">ذكريات قبل الخطوبة</h2>
+            <p class="chapter-desc">
+              لحظاتنا الحلوة اللي كانت بتمهد لبداية جديدة… 7 صور، كل واحدة فيهم ليها طعم وذكرى خاصة في قلبي.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-7">
+            <div class="photo-frame" data-lightbox-src="images/03.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 1 / 7">
+              <img src="images/03.jpg" alt="ذكريات قبل الخطوبة 1" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/04.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 2 / 7">
+              <img src="images/04.jpg" alt="ذكريات قبل الخطوبة 2" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/05.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 3 / 7">
+              <img src="images/05.jpg" alt="ذكريات قبل الخطوبة 3" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/06.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 4 / 7">
+              <img src="images/06.jpg" alt="ذكريات قبل الخطوبة 4" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/07.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 5 / 7">
+              <img src="images/07.jpg" alt="ذكريات قبل الخطوبة 5" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame" data-lightbox-src="images/08.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 6 / 7">
+              <img src="images/08.jpg" alt="ذكريات قبل الخطوبة 6" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame span-wide-mobile" data-lightbox-src="images/09.jpg" data-lightbox-caption="ذكريات قبل الخطوبة — 7 / 7">
+              <img src="images/09.jpg" alt="ذكريات قبل الخطوبة 7" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: اليوم اللي اشترينا فيه الدهب (images/10.jpg - images/12.jpg) -->
+      <section id="chapter4" class="chapter-section chapter-engagement reveal">
+        <div class="chapter-decor-petals" aria-hidden="true">
+          <span>💛</span><span>💍</span><span>✨</span><span>🌹</span><span>❤</span>
+        </div>
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge rose-badge">الفصل الرابع 💛</span>
+            <h2 class="chapter-title">اليوم اللي اشترينا فيه الدهب</h2>
+            <p class="chapter-desc">
+              تفاصيل فرحتنا الأولى… لما اخترنا دهبنا سوا وبدأنا نجهّز لأجمل خطوة في حياتنا.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-3 engagement-grid">
+            <div class="photo-frame gold-border" data-lightbox-src="images/10.jpg" data-lightbox-caption="اليوم اللي اشترينا فيه الدهب — 1 / 3">
+              <img src="images/10.jpg" alt="شراء الدهب 1" />
+              <div class="photo-overlay"><span>💛 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame gold-border featured-center" data-lightbox-src="images/11.jpg" data-lightbox-caption="اليوم اللي اشترينا فيه الدهب — 2 / 3">
+              <img src="images/11.jpg" alt="شراء الدهب 2" />
+              <div class="photo-overlay"><span>💛 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame gold-border" data-lightbox-src="images/12.jpg" data-lightbox-caption="اليوم اللي اشترينا فيه الدهب — 3 / 3">
+              <img src="images/12.jpg" alt="شراء الدهب 3" />
+              <div class="photo-overlay"><span>💛 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: يوم الفرح والخطوبة (images/13.jpg - images/16.jpg) — GOLDEN LUXURY THEME -->
+      <section id="chapter5" class="chapter-section chapter-wedding reveal">
+        <div class="wedding-golden-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge gold-badge">الفصل الخامس ✨👑</span>
+            <h2 class="chapter-title wedding-title">يوم الفرح والخطوبة</h2>
+            <p class="chapter-desc wedding-desc">
+              أجمل أيامنا على الإطلاق… فرحة الخطوبة ويوم الفرح اللي بقينا فيه لبعض رسميًا وبدأنا عمر جديد سوا.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-4 wedding-grid">
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/13.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 1 / 4">
+              <img src="images/13.jpg" alt="يوم الفرح والخطوبة 1" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/14.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 2 / 4">
+              <img src="images/14.jpg" alt="يوم الفرح والخطوبة 2" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/15.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 3 / 4">
+              <img src="images/15.jpg" alt="يوم الفرح والخطوبة 3" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame luxury-frame" data-lightbox-src="images/16.jpg" data-lightbox-caption="يوم الفرح والخطوبة — 4 / 4">
+              <img src="images/16.jpg" alt="يوم الفرح والخطوبة 4" />
+              <div class="photo-overlay"><span>✨ عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 3 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">✦</span>
+          <p class="interlude-quote">«المسافة كانت صعبة، بس إنتِ كنتِ دايمًا تستاهلي الصبر.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 6: وأنا في الجيش (images/17.jpg - images/20.jpg) -->
+      <section id="chapter6" class="chapter-section chapter-army reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge soft-badge">الفصل السادس</span>
+            <h2 class="chapter-title">حتى وإحنا بعيد… إنتِ أقرب حد لقلبي</h2>
+            <p class="chapter-desc">
+              وأنا في الجيش، كانت كل لحظة اختبار للصبر والشوق، لكن حبنا كان دايمًا أقوى من أي مسافة أو غياب.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-4">
+            <div class="photo-frame moody-frame" data-lightbox-src="images/17.jpg" data-lightbox-caption="وأنا في الجيش — 1 / 4">
+              <img src="images/17.jpg" alt="أيام الجيش 1" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame moody-frame" data-lightbox-src="images/18.jpg" data-lightbox-caption="وأنا في الجيش — 2 / 4">
+              <img src="images/18.jpg" alt="أيام الجيش 2" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame moody-frame" data-lightbox-src="images/19.jpg" data-lightbox-caption="وأنا في الجيش — 3 / 4">
+              <img src="images/19.jpg" alt="أيام الجيش 3" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame moody-frame" data-lightbox-src="images/20.jpg" data-lightbox-caption="وأنا في الجيش — 4 / 4">
+              <img src="images/20.jpg" alt="أيام الجيش 4" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Interlude 4 -->
+      <aside class="romantic-interlude reveal">
+        <div class="container">
+          <span class="interlude-icon">❤</span>
+          <p class="interlude-quote">«أنا مش عايز ذكريات حلوة وبس… أنا عايز عمر كامل معاكي.»</p>
+        </div>
+      </aside>
+
+      <!-- CHAPTER 7: بعد الجيش (images/21.jpg - images/24.jpg) -->
+      <section id="chapter7" class="chapter-section chapter-after-army reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge bright-badge">الفصل السابع 🌟</span>
+            <h2 class="chapter-title">رجعتلك… ولسه أجمل أيامنا جاية</h2>
+            <p class="chapter-desc">
+              بعد الجيش بدأت مرحلة جديدة من حياتنا… مرحلة كلها طمأنينة، وقرب، وأحلام بنحققها إيد في إيد.
+            </p>
+          </div>
+
+          <div class="gallery-grid grid-4">
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/21.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 1 / 4">
+              <img src="images/21.jpg" alt="بعد الجيش 1" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/22.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 2 / 4">
+              <img src="images/22.jpg" alt="بعد الجيش 2" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/23.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 3 / 4">
+              <img src="images/23.jpg" alt="بعد الجيش 3" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+            <div class="photo-frame radiant-frame" data-lightbox-src="images/24.jpg" data-lightbox-caption="بعد الجيش: بداية مرحلة جديدة — 4 / 4">
+              <img src="images/24.jpg" alt="بعد الجيش 4" />
+              <div class="photo-overlay"><span>🔍 عرض الصورة</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. THE FINAL LETTER (Interactive Envelope)
+           ========================================================= -->
+      <section id="finalLetter" class="final-letter-section reveal">
+        <div class="container">
+          <div class="chapter-header">
+            <span class="chapter-badge gold-badge">النهاية… وبداية الأبد</span>
+            <h2 class="chapter-title">الرسالة الأخيرة</h2>
+            <p class="chapter-desc" id="envelopeHint">اضغطي على الظرف عشان تفتحي الرسالة ❤️</p>
+          </div>
+
+          <div class="envelope-stage">
+            <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="اضغط لفتح ظرف الرسالة">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter" id="letterPaper">
+                <div class="letter-inner">
+                  <div class="letter-wax-mini">❤</div>
+                  <h3 class="letter-heading">إلى أجمل حاجة حصلت في حياتي</h3>
+                  <div class="letter-body">
+                    <p>
+                      أنا مش عايزك تزعلي لما أكون مقصر أو مضغوط في شغل أو مكونش بسأل، لأن والله مش هلاقي حد زيك ولا يستحملني زيك.
+                    </p>
+                    <p>
+                      أنا مليش غيرك يا روح قلبي، عدّى علينا مع بعض كتير ولسه هيعدّي أكتر، وتكوني في بيتي يا ست البنات.
+                    </p>
+                    <p>
+                      أنا بحبك أوي وبموت فيكي يا بت، ربنا يخليكي ليا وما اتحرمش منك أبدًا، ودايمًا مع بعض يا عمري إنتِ.
+                    </p>
+                    <p class="letter-closing">
+                      «وبإذن الله السنة الجاية هختمها وإنتي في بيتي بإذن الله… بحبك يا سلامونتييييييييي ❤️»
+                    </p>
+                  </div>
+                  <div class="letter-signature">
+                    حبيبك إلى الأبد ❤️
+                  </div>
+                </div>
+              </div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal">❤</div>
+            </div>
+          </div>
+
+          <button type="button" id="toggleLetterBtn" class="outline-gold-btn">
+            افتحي الرسالة 💌
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-brand en-font">Our Love Story ❤️</p>
+        <p class="footer-sub">مكتوبة بحب… من قلبي لقلبك منذ 22 يونيو 2023</p>
+      </div>
+    </footer>
+
+  </div><!-- /#mainContent -->
+
+  <!-- =========================================================
+       FIXED MUSIC PLAYER (Local MP3 Audio: song.mp3)
+       ========================================================= -->
+  <div id="musicPlayer" class="music-player hidden-player" aria-label="مشغل الموسيقى">
+    <audio id="bgAudio" src="./song.mp3?v=3" loop preload="auto" playsinline></audio>
+
+    <button type="button" id="musicToggleBtn" class="music-play-btn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف الموسيقى">
+      <span id="musicPlayIcon">▶</span>
+    </button>
+
+    <div class="music-info">
+      <div class="music-title">يا عسل – حمزة نمرة</div>
+      <div class="music-status" id="musicStatus">جاهزة للتشغيل</div>
+    </div>
+
+    <div class="music-wave" id="musicWave" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="volume-control">
+      <span class="vol-icon" id="volIcon" title="كتم / تشغيل الصوت">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="مستوى الصوت" />
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX GALLERY MODAL
+       ========================================================= -->
+  <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-label="عرض الصور">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="الصورة السابقة">‹</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="صورة مكبرة" />
+      <div id="lightboxPlaceholder" class="lightbox-placeholder" style="display:none;">
+        <span>🖼️</span>
+        <p id="lightboxPlaceholderText">لم يتم العثور على الصورة</p>
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="الصورة التالية">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+index.html
+Displaying index.html.
